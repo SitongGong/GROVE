@@ -1,5 +1,22 @@
 __pycache__/
-*.py[cod]
-.env
-*.log
+*.pyc
+*.pyo
 .DS_Store
+.env
+env.sh
+
+# local working artifacts
+memory/
+predictions/
+*.log
+
+# manuscript sources (kept local, not part of the code release)
+*.tex
+*.bib
+*.bst
+*.sty
+*.pdf
+Tables/
+appendix_table/
+Figures/
+Word/
