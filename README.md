@@ -2,10 +2,14 @@
 
 # GROVE
 
-### Growing a Stratified Video Memory for Reactive and Proactive Assistance
+### Growing and Reasoning over Temporally Stratified Memory from Streaming Video Experience
 
 *A training-free framework that grows one causal memory from a continuous video stream —
 and uses it both to answer questions about the past and to decide when the past matters now.*
+
+[![arXiv](https://img.shields.io/badge/arXiv-2608.02392-b31b1b.svg)](https://arxiv.org/abs/2608.02392)
+[![Paper](https://img.shields.io/badge/Paper-PDF-blue.svg)](https://arxiv.org/pdf/2608.02392)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab.svg)](https://www.python.org/)
 
 </div>
 
@@ -174,21 +178,21 @@ rather than restarting.
 
 ## Datasets
 
-GROVE does not redistribute any data. Obtain each benchmark from its original release —
-the table below gives the source publication for each; follow its official instructions
-for downloading videos and annotations.
+Download each benchmark from its release below, then point `DATA_ROOT` at the directory
+holding them (or pass explicit paths on the CLI).
 
-| Benchmark | What it tests | Source |
+| Benchmark | What it tests | Download |
 |---|---|---|
-| MM-Lifelong | Day / week / month-scale reactive QA | *Towards Multimodal Lifelong Understanding: A Dataset and Agentic Baseline*, arXiv:2603.05484 |
-| OVO-Bench | Online video understanding (real-time / backward / forward) | *OVO-Bench: How Far Is Your Video-LLM from Real-World Online Video Understanding?*, CVPR |
-| StreamingBench | Real-time and contextual streaming understanding | *StreamingBench: Assessing the Gap for MLLMs to Achieve Streaming Video Understanding*, ICASSP |
-| ESTP-Bench | When to speak in an egocentric stream | *Eyes Wide Open: Ego Proactive Video-LLM for Streaming Video*, arXiv:2510.14560 |
-| EgoLife | Multi-day egocentric recordings (used by EgoServe) | *EgoLife: Towards Egocentric Life Assistant*, CVPR |
-| HoloAssist | Instructional egocentric task assistance | *HoloAssist: An Egocentric Human Interaction Dataset for Interactive AI Assistants*, ICCV |
-| CaptainCook4D | Errors and deviations in procedural activities | *CaptainCook4D: A Dataset for Understanding Errors in Procedural Activities*, NeurIPS |
+| MM-Lifelong | Day / week / month-scale reactive QA | [🤗 MM-Lifelong/MM-Lifelong](https://huggingface.co/datasets/MM-Lifelong/MM-Lifelong) |
+| OVO-Bench | Online video understanding (real-time / backward / forward) | [🤗 JoeLeelyf/OVO-Bench](https://huggingface.co/datasets/JoeLeelyf/OVO-Bench) |
+| StreamingBench | Real-time and contextual streaming understanding | [🤗 mjuicem/StreamingBench](https://huggingface.co/datasets/mjuicem/StreamingBench) |
+| ESTP-Bench | When to speak in an egocentric stream | [🤗 SitongGong/ESTP-IT](https://huggingface.co/datasets/SitongGong/ESTP-IT) |
+| EgoServe | Proactive service across ten sub-types | [🤗 SitongGong/EgoServe](https://huggingface.co/datasets/SitongGong/EgoServe) |
 
-Point `DATA_ROOT` at the directory holding these, or pass explicit paths on the CLI.
+EgoServe is built on top of [EgoLife](https://huggingface.co/datasets/lmms-lab/EgoLife),
+[HoloAssist](https://holoassist.github.io/) and
+[CaptainCook4D](https://github.com/CaptainCook4D/downloader); obtain the source videos from
+those releases.
 
 ---
 
@@ -255,4 +259,16 @@ text indices to `--working_dir`.
 
 ## Citation
 
-A citation entry will be added once the paper is public.
+If you find GROVE useful, please consider citing:
+
+```bibtex
+@article{gong2026grove,
+  title   = {GROVE: Growing and Reasoning over Temporally Stratified Memory
+             from Streaming Video Experience},
+  author  = {Gong, Sitong and Kang, Caixin and Yan, Tianyu and Chen, Guo and
+             Zheng, Bo and Zhang, Kaipeng and Zhuge, Yunzhi and Ruan, Xiang and
+             Lu, Huchuan and Huang, Yifei},
+  journal = {arXiv preprint arXiv:2608.02392},
+  year    = {2026}
+}
+```
